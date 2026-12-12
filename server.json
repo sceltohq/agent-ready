@@ -3,27 +3,16 @@
   "name": "io.github.sceltohq/agent-ready",
   "title": "agent-ready",
   "description": "Checks if AI shopping agents can get into an online store and read its products and policies.",
-  "websiteUrl": "https://github.com/sceltohq/agent-ready",
+  "websiteUrl": "https://getscelto.com/mcp-server",
   "repository": {
     "url": "https://github.com/sceltohq/agent-ready",
     "source": "github"
   },
   "version": "0.1.0",
-  "packages": [
+  "remotes": [
     {
-      "registryType": "npm",
-      "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "agent-ready",
-      "version": "0.1.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "mcp"
-        }
-      ]
+      "type": "streamable-http",
+      "url": "https://getscelto.com/mcp"
     }
   ]
 }
