@@ -1,0 +1,64 @@
+name: "agent-ready: AI shopping agent readiness check"
+description: "Check how ready an online store is for AI shopping agents: access, product data, policies and agent files."
+author: "Scelto (getscelto.com)"
+branding:
+  icon: shopping-cart
+  color: green
+
+inputs:
+  url:
+    description: "Store URL to check, e.g. https://example-store.com"
+    required: true
+  min-score:
+    description: "Fail the step when the score is below this (0 = never fail)"
+    required: false
+    default: "0"
+  max-products:
+    description: "Product pages to sample"
+    required: false
+    default: "5"
+  badge:
+    description: "Optional path to write an SVG badge, e.g. agent-ready.svg"
+    required: false
+    default: ""
+  version:
+    description: "agent-ready version to run"
+    required: false
+    default: "latest"
+
+outputs:
+  score:
+    description: "Overall score (0-100)"
+    value: ${{ steps.check.outputs.score }}
+  json:
+    description: "Path to the full JSON result"
+    value: ${{ steps.check.outputs.json }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - id: check
+      shell: bash
+      env:
+        AR_URL: ${{ inputs.url }}
+        AR_MIN: ${{ inputs.min-score }}
+        AR_MAX: ${{ inputs.max-products }}
+        AR_BADGE: ${{ inputs.badge }}
+        AR_VERSION: ${{ inputs.version }}
+      run: |
+        set +e
+        out="${RUNNER_TEMP:-/tmp}/agent-ready.json"
+        args=("$AR_URL" --min-score "$AR_MIN" --max-products "$AR_MAX" --json)
+        if [ -n "$AR_BADGE" ]; then args+=(--badge "$AR_BADGE"); fi
+        npx --yes "agent-ready@${AR_VERSION}" "${args[@]}" > "$out"
+        code=$?
+        set -e
+        node "$GITHUB_ACTION_PATH/scripts/summary.mjs" "$out" "$AR_MIN" >> "$GITHUB_STEP_SUMMARY" || echo "Could not write the job summary." >&2
+        score=$(node -e 'try{console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).score)}catch{console.log("")}' "$out")
+        echo "score=$score" >> "$GITHUB_OUTPUT"
+        echo "json=$out" >> "$GITHUB_OUTPUT"
+        exit $code

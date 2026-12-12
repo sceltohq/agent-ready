@@ -1,0 +1,17 @@
+# Example robots.txt
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Allow: /checkout/thanks$
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /products/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://trail.example/sitemap.xml

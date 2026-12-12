@@ -1,0 +1,6 @@
+# Trail Goods
+
+> Outdoor footwear and rain gear.
+
+- [Shoes](https://trail.example/collections/shoes)
+- [Returns](https://trail.example/policies/refund-policy)

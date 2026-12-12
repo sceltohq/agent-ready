@@ -1,0 +1,65 @@
+{
+  "name": "agent-ready",
+  "version": "0.1.0",
+  "description": "Agent readiness checker for online stores: can AI shopping agents get in, read product facts and policies, and find agent files?",
+  "type": "module",
+  "license": "MIT",
+  "author": "Vesuvio Labs LLC (Scelto) (https://getscelto.com)",
+  "homepage": "https://github.com/sceltohq/agent-ready#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sceltohq/agent-ready.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sceltohq/agent-ready/issues"
+  },
+  "mcpName": "io.github.sceltohq/agent-ready",
+  "keywords": [
+    "ai-agents",
+    "agent-readiness",
+    "ecommerce",
+    "shopify",
+    "woocommerce",
+    "json-ld",
+    "schema-org",
+    "llms-txt",
+    "robots-txt",
+    "mcp",
+    "ucp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agent-ready": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

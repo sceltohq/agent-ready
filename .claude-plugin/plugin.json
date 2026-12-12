@@ -1,0 +1,19 @@
+{
+  "name": "agent-ready",
+  "description": "Check how ready an online store is for AI shopping agents and get platform-specific fixes (Shopify, WooCommerce, Wix, Tiendanube/Nuvemshop).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Scelto",
+    "url": "https://getscelto.com"
+  },
+  "homepage": "https://github.com/sceltohq/agent-ready",
+  "repository": "https://github.com/sceltohq/agent-ready",
+  "license": "MIT",
+  "keywords": ["ecommerce", "ai-agents", "agent-readiness", "shopify", "woocommerce", "aeo", "geo"],
+  "mcpServers": {
+    "agent-ready": {
+      "command": "npx",
+      "args": ["-y", "agent-ready@latest", "mcp"]
+    }
+  }
+}

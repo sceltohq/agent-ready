@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sceltohq",
+  "description": "Scelto tools for stores selling to AI shopping agents",
+  "owner": {
+    "name": "Scelto",
+    "url": "https://getscelto.com"
+  },
+  "plugins": [
+    {
+      "name": "agent-ready",
+      "description": "Check how ready an online store is for AI shopping agents and get platform-specific fixes.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Scelto"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/sceltohq/agent-ready",
+      "source": "./"
+    }
+  ]
+}
