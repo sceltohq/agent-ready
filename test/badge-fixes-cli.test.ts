@@ -47,7 +47,7 @@ describe("project hygiene", () => {
     expect(pkg.version).toBe(VERSION);
     const server = JSON.parse(readFileSync(new URL("../server.json", import.meta.url), "utf8"));
     expect(server.version).toBe(VERSION);
-    expect(server.packages[0].version).toBe(VERSION);
+    for (const p of server.packages ?? []) expect(p.version).toBe(VERSION);
     expect(server.name).toBe(pkg.mcpName);
     for (const f of ["../.claude-plugin/plugin.json"]) expect(JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")).version).toBe(VERSION);
     const market = JSON.parse(readFileSync(new URL("../.claude-plugin/marketplace.json", import.meta.url), "utf8"));
