@@ -6,7 +6,7 @@
  *   grep -rl sceltohq --exclude-dir=node_modules --exclude-dir=.git . | xargs perl -pi -e 's/sceltohq/new-org/g'
  */
 export const ORG = "sceltohq";
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 export const REPO_URL = `https://github.com/${ORG}/agent-ready`;
 export const USER_AGENT = `agent-ready/${VERSION} (+${REPO_URL})`;
 /** Token this crawler matches in robots.txt groups. */

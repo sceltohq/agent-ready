@@ -10,7 +10,7 @@
     {
       "name": "agent-ready",
       "description": "Check how ready an online store is for AI shopping agents and get platform-specific fixes.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Scelto"
       },

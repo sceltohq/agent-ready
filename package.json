@@ -1,6 +1,6 @@
 {
   "name": "agent-ready",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent readiness checker for online stores: can AI shopping agents get in, read product facts and policies, and find agent files?",
   "type": "module",
   "license": "MIT",
